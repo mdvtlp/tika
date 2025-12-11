@@ -37,8 +37,20 @@
     <module>tika-pipes-s3-integration-tests</module>
     <module>tika-resource-loading-tests</module>
     <module>tika-pipes-kafka-integration-tests</module>
-    <module>tika-woodstox-tests</module>
   </modules>
+
+  <profiles>
+    <!-- Activate Woodstox ITs only on JDK 17+ -->
+    <profile>
+      <id>woodstox-it</id>
+      <activation>
+        <jdk>[17,)</jdk>
+      </activation>
+      <modules>
+        <module>tika-woodstox-tests</module>
+      </modules>
+    </profile>
+  </profiles>
 
   <dependencies>
     <dependency>
